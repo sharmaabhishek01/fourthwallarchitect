@@ -1,0 +1,108 @@
+/* Services.css */
+
+.redesign-container {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #f8f9fa;
+}
+
+.redesign-title {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #2a6265;
+  line-height: 1.4;
+}
+
+.redesign-card-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.redesign-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.redesign-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.redesign-card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.redesign-card-heading {
+  font-size: 1.25rem;
+  padding: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgb(75, 15, 15);
+  transition: color 0.3s ease;
+}
+
+.arrow {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  font-size: 1.5rem;
+  color: goldenrod;
+}
+
+.redesign-card:hover .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+.card-subtext {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: -10px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-style: italic;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1024px) {
+  .redesign-card-container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .redesign-card {
+    width: 90%;
+  }
+
+  .redesign-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .redesign-title {
+    font-size: 1.5rem;
+  }
+
+  .redesign-card-heading {
+    font-size: 1rem;
+  }
+
+  .arrow {
+    font-size: 1.2rem;
+  }
+}

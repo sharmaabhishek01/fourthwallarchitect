@@ -1,0 +1,102 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-scroll';
+import { Link as RouteLink, useLocation } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faInstagram, faWhatsapp, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import logo from '../assets/one-or-logo-29.png';
+import client1 from '../assets/sameer-sir.jpg';
+import client2 from '../assets/priyanshu-chaudhry.jpg';
+import client3 from '../assets/clint-3.jpg';
+import './closing.css';
+
+const stats = [
+  [99.9, 1, '%', 'support'],
+  [1000, 0, '+', 'hours of development invested'],
+  [1, 2, ' min', 'to start using the widget'],
+  [97, 0, '%', 'customer satisfaction rate'],
+];
+
+export const Counter = () => {
+  const ref = useRef(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let frame;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      let start;
+      const tick = (time) => {
+        start = start || time;
+        const p = Math.min((time - start) / 1500, 1);
+        setProgress(p);
+        if (p < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    });
+    observer.observe(ref.current);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, []);
+
+  return (
+    <section className="m-stats" ref={ref}>
+      {stats.map(([value, decimals, suffix, label]) => (
+        <div key={label}><b>{(value * progress).toFixed(decimals)}{suffix}</b>{label}</div>
+      ))}
+    </section>
+  );
+};
+
+const reviews = [
+  ['Sameer Zaidi', client1, 'Fourth Wall Architect brought our vision to life with stunning design and great attention to detail. Their professionalism made the process effortless.'],
+  ['Priyanshu Chaudhry', client2, 'Fourth Wall Architect delivered exceptional design solutions for my project. Their creativity exceeded our expectations. Highly recommended!'],
+  ['Prince Singh', client3, "Fourth Wall Architect provided outstanding designs and service. We're extremely satisfied with their work!"],
+];
+
+export const Testimonials = () => (
+  <section className="m-quotes">
+    <h2>What our clients say</h2>
+    {reviews.map(([name, photo, text]) => (
+      <figure key={name}>
+        <blockquote>{text}</blockquote>
+        <figcaption><img src={photo} alt="" />{name}</figcaption>
+      </figure>
+    ))}
+  </section>
+);
+
+const quickLinks = [['home-container', 'Home', 0], ['about', 'About us', -20], ['project-section', 'Gallery', -170], ['contact', 'Contact us', -80]];
+const socials = [
+  ['WhatsApp', faWhatsapp, 'https://wa.me/917549091730'],
+  ['Instagram', faInstagram, 'https://www.instagram.com/fourth_wall_architect?igsh=MWk0bmd6OG82d3hjbw=='],
+  ['LinkedIn', faLinkedin, 'https://www.linkedin.com/in/anup-sharma-86399b173'],
+];
+
+export const Footer = () => {
+  const home = useLocation().pathname === '/';
+  return (
+  <footer className="m-footer">
+    <div className="cols">
+      <img src={logo} alt="Fourth Wall Architect" />
+      <nav>
+        {home ? quickLinks.map(([to, label, offset]) => (
+          <Link key={to} to={to} href={`#${to}`} smooth offset={offset} duration={500}>{label}</Link>
+        )) : <RouteLink to="/">Back to home</RouteLink>}
+      </nav>
+      <address>
+        Hajipur, Vaishali 844101<br />
+        <a href="tel:+917549091730">+91 75490 91730</a>
+      </address>
+      <nav>
+        {socials.map(([name, icon, url]) => (
+          <a key={name} href={url} target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={icon} /> {name}</a>
+        ))}
+      </nav>
+    </div>
+    <small>
+      © {new Date().getFullYear()} Fourth Wall Architect. All rights reserved. Managed by{' '}
+      <a href="https://www.linkedin.com/in/abhishek-sharma-006632208/" target="_blank" rel="noopener noreferrer">Abhishek Sharma</a>
+    </small>
+  </footer>
+  );
+};

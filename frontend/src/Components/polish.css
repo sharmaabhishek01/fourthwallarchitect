@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion:no-preference){
+.m-more,.m-contact button,.m-media span{transition:translate .25s,box-shadow .25s}
+.m-more:hover,.m-contact button:hover:enabled,.m-media:hover span{translate:0 -3px;box-shadow:0 8px 20px #12383a40}
+.m-media img,.m-services img,.stunning-image,.image-icon{transition:scale .7s}
+.m-media:hover img,.m-services a:hover img,.stunning-image:hover,.image-icon:hover{scale:1.04}
+.m-footer a{display:inline-block;transition:translate .2s,color .2s}
+.m-footer a:hover{translate:4px 0}
+
+@supports (animation-timeline:view()){
+.m-intro>*,.m-about>*,.m-stats>div,.m-services a,.m-grid button,.m-quotes figure,.m-banner,.profile-card,.m-contact>*,.m-section h2{animation:p-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:3px;z-index:300;background:#daa520;transform-origin:left;animation:p-progress linear;animation-timeline:scroll()}
+}
+}
+@keyframes p-reveal{from{opacity:0;translate:0 40px}}
+@keyframes p-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}

@@ -1,0 +1,32 @@
+.download-container,.community-container{margin:64px 0;padding:48px 24px;border-radius:8px;text-align:center}
+.download-container{background:#eef4f4}
+.community-container{background:#12383a;color:#fff}
+.download-title,.community-container h2{font-size:clamp(28px,4vw,40px);font-weight:300;margin-bottom:12px}
+.community-container .highlight{color:#daa520}
+.download-link,.join-btn,.flipcont-button{display:inline-block;margin-top:20px;padding:14px 28px;border:0;border-radius:6px;background:#2a6265;color:#fff;cursor:pointer;transition:transform .25s}
+.join-btn{background:#daa520;color:#12383a}
+.download-link:hover,.join-btn:hover,.flipcont-button:hover{transform:translateY(-3px)}
+
+.stunning-section,.enzo-container,.vastu-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center;padding:64px 0}
+.stunning-image,.image-icon,.vastu-image,.full-page-image{display:block;width:100%;border-radius:8px}
+.stunning-section h1{font-size:clamp(28px,3.5vw,44px);font-weight:300;color:#2a6265}
+.stunning-section br{display:none}
+.stunning-section h2,.stunning-section p,.vastu-right h2,.vastu-right h3{margin:16px 0}
+.stunning-section p,.vastu-right p,.vastu-right li,.enzo-text-block p,.flipcont-description{line-height:1.8}
+.vastu-right ol{padding-left:22px}
+.enzo-text-section br{display:none}
+.enzo-text-block{padding:20px 0;border-top:1px solid #c9d6d6}
+.enzo-text-block h4{color:#8a6a12}
+.enzo-text-block h2{color:#2a6265;font-weight:400;margin:6px 0 10px}
+
+.full-page-image{aspect-ratio:16/9;object-fit:cover;animation:mid-fade .8s}
+.flipcont-container{text-align:center;padding:32px 0}
+.flipcont-description{max-width:760px;margin:auto}
+.flipcont-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:28px}
+.flipcont-image{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;animation:mid-fade .6s}
+@keyframes mid-fade{from{opacity:0}}
+@supports (animation-timeline:view()){
+.stunning-section,.enzo-text-block,.vastu-container,.download-container,.community-container{animation:mid-rise both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+@keyframes mid-rise{from{opacity:0;transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){*{animation-timeline:auto!important}.stunning-section,.enzo-text-block,.vastu-container,.download-container,.community-container{animation:none}}

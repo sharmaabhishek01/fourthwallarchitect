@@ -1,0 +1,93 @@
+.vastu-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.vastu-left,
+.vastu-right {
+  flex: 1 1 500px;
+  max-width: 600px;
+}
+
+.vastu-image {
+  width: 100%;
+  height: 80%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.vastu-image:hover {
+  transform: scale(1.03);
+}
+
+.vastu-right h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  color: #2a6265;
+}
+
+.vastu-right ol {
+  padding-left: 1.2rem;
+  margin: 1rem 0;
+}
+
+.vastu-right p,
+.vastu-right li {
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.vastu-right h3 {
+  margin-top: 1.5rem;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+/* Responsive behavior */
+@media screen and (max-width: 768px) {
+  .vastu-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .vastu-left,
+  .vastu-right {
+    max-width: 100%;
+   
+  }
+
+  .vastu-right h2 {
+    font-size: 1.5rem;
+  }
+
+  .vastu-right h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade {
+  animation: fadeIn 1s ease forwards;
+}
+
+.animate-slide {
+  animation: slideIn 1.2s ease forwards;
+}

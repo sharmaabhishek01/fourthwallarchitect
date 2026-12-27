@@ -1,0 +1,47 @@
+/* Cross-device fixes. The "body" prefix makes these win over earlier styles. */
+body{overflow-x:clip;overflow-wrap:break-word}
+body img,body video{max-width:100%}
+body .title{margin:56px 0 24px}
+body .title h2{font-size:clamp(24px,4vw,32px)}
+
+/* Large monitors: keep content from stretching too wide */
+@media (min-width:1600px){body .container{padding-inline:calc((100% - 1360px) / 2)}}
+
+/* Tablets */
+@media (min-width:761px) and (max-width:1024px){
+body .m-nav ul{gap:20px}
+body .m-services{height:360px}
+body .m-services span{font-size:18px;padding-inline:12px}
+}
+
+/* Sideways phones: short screens */
+@media (max-height:500px){
+body .m-hero{min-height:360px}
+body .m-hero h1{font-size:40px}
+body .m-nav img{height:40px}
+body .m-nav ul.open{max-height:calc(100svh - 60px);overflow-y:auto}
+body .svc-hero{height:auto!important;min-height:100svh}
+body .info-popup-container{display:none}
+}
+
+/* Touchscreens have no hover, so keep cards equal and buttons easy to tap */
+@media (hover:none){
+body .m-nav ul a,body .m-footer nav a{display:inline-block;padding-block:8px}
+body .m-burger{min-width:44px;min-height:44px}
+}
+@media (hover:none) and (min-width:761px){body .m-services a:hover{flex:1}}
+
+@media (max-width:760px){
+body .container{padding-inline:5%}
+body .m-section,body .m-intro,body .m-contact,body .m-quotes{padding-block:44px}
+body .m-banner{height:auto}
+body .m-banner img{height:240px}
+body .m-banner p{position:relative;margin-top:240px;padding:16px;font-size:16px;background:#12383a}
+body .info-popup-container{width:200px;left:12px;bottom:12px;font-size:14px}
+body .chatbot-container .input-wrap input{font-size:16px}
+}
+@media (max-width:420px){
+body .m-about,body .m-intro,body .m-contact,body .m-quotes,body .stunning-section,body .enzo-container,body .vastu-container{grid-template-columns:minmax(0,1fr);gap:28px}
+body .m-grid,body .flipcont-images{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body .svc-body{padding:48px 18px!important}
+}
