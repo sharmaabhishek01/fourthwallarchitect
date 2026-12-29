@@ -4,14 +4,25 @@ body img,body video{max-width:100%}
 body .title{margin:56px 0 24px}
 body .title h2{font-size:clamp(24px,4vw,32px)}
 
+/* Where menu clicks stop: leaves room for the navbar and section heading */
+#about{scroll-margin-top:20px}
+#project-section{scroll-margin-top:160px}
+#contact{scroll-margin-top:150px}
+
+body .m-nav a.m-brand{white-space:nowrap;min-width:0}
+body .m-nav ul a{white-space:nowrap}
+@media (max-width:360px){body .m-nav{padding-inline:12px}body .m-nav a.m-brand{gap:6px;font-size:14px;letter-spacing:0}body .m-mark{width:36px;height:36px}}
+@media (max-height:500px){body .m-mark{width:40px;height:40px}}
+
 /* Large monitors: keep content from stretching too wide */
 @media (min-width:1600px){body .container{padding-inline:calc((100% - 1360px) / 2)}}
 
 /* Tablets */
 @media (min-width:761px) and (max-width:1024px){
-body .m-nav ul{gap:20px}
-body .m-services{height:360px}
-body .m-services span{font-size:18px;padding-inline:12px}
+body .m-nav ul{gap:0}
+body .m-nav ul a{padding-inline:8px;font-size:15px}
+body .m-nav a.m-brand{font-size:15px;gap:8px}
+body .m-services span{padding-inline:16px}
 }
 
 /* Sideways phones: short screens */
@@ -26,7 +37,8 @@ body .info-popup-container{display:none}
 
 /* Touchscreens have no hover, so keep cards equal and buttons easy to tap */
 @media (hover:none){
-body .m-nav ul a,body .m-footer nav a{display:inline-block;padding-block:8px}
+body .m-nav ul a{display:block;padding-block:12px}
+body .m-footer nav a{display:inline-block;padding-block:8px}
 body .m-burger{min-width:44px;min-height:44px}
 }
 @media (hover:none) and (min-width:761px){body .m-services a:hover{flex:1}}

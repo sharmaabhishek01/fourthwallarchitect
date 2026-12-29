@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap');
+.vp h2{margin:6px 0 16px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(38px,6vw,68px);font-weight:600;line-height:1.1;color:#16181c}
+.vp h2 em{font-family:inherit;font-weight:500;color:#a67c12}
+.vp h2::after{content:"";display:block;width:72px;height:3px;margin-top:14px;background:#daa520}
+.vp{max-width:1140px;margin:0 auto;padding:72px 0;color:#4a4f57;line-height:1.8}
+.vp header{margin-bottom:40px}
+.vp header span{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8a6a12}
+.vp h3{margin:24px 0 14px;font-size:20px;line-height:1.3;color:#16181c}
+.vp-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.vp-main img{width:100%;padding:16px;background:#fff;border-radius:12px;box-shadow:0 18px 44px #16181c14}
+.vp ol{list-style:none;counter-reset:vp;display:grid;gap:10px}
+.vp li{counter-increment:vp;display:flex;align-items:center;gap:16px;padding:12px 16px;background:#fff;border:1px solid #e6e7ea;border-radius:8px}
+.vp li::before{content:counter(vp,decimal-leading-zero);font-weight:600;color:#daa520}
+.vp li b{color:#16181c}
+.vp li small{display:block;font-size:13px}
+.vp-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;margin-top:40px;padding:48px;border-radius:12px;border-top:3px solid #daa520;background:#16181c;color:#c9ccd1}
+.vp-note h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(30px,3.6vw,44px);font-weight:600;line-height:1.15;color:#fff}
+.vp-note h3 em{font-family:inherit;font-weight:500;color:#e6c65c}
+.vp-note ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.vp .vp-note li{display:block;padding:6px 14px;background:transparent;border:1px solid #ffffff33;border-radius:999px;font-size:14px;color:#fff}
+.vp .vp-note li::before{content:none}
+.vp-note a{display:inline-block;margin-top:24px;padding:12px 24px;border-radius:4px;background:#daa520;color:#16181c;font-weight:600}
+.vp-note a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:860px){.vp{padding:44px 0}.vp-main{grid-template-columns:minmax(0,1fr);gap:28px}.vp-note{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 20px}}
+@media(max-width:420px){.vp-note a{display:block;text-align:center}}

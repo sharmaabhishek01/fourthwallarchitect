@@ -21,6 +21,8 @@
   right: 24px;
   bottom: 24px;
   z-index: 9999;
+  /* The invisible container must not block clicks on the page */
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -44,6 +46,7 @@
    -------------------------------------------------------------------------- */
 
 .chatbot-toggle {
+  pointer-events: auto;
   position: relative;
   width: 58px;
   height: 58px;

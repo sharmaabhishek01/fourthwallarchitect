@@ -1,52 +1,27 @@
-import React, { useEffect, useRef, useState } from "react";
-import "../middle.css";
-import Const from '../../assets/Home-five5.jpg';
-import { Link } from 'react-scroll';
+import React from 'react';
+import './Vision.css';
+import building from '../../assets/Home-five5.jpg';
 
-const Construction = () => {
-  const [animate, setAnimate] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setAnimate(true);
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    const node = sectionRef.current;
-    if (node) {
-      observer.observe(node);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className="stunning-section" ref={sectionRef}>
-      <div className="image-container">
-        <img src={Const} alt="Building" className="stunning-image" />
-      </div>
-      <div className={`text-content ${animate ? "animate-text" : ""}`}>
-        <h1 className="uppercase-text">
-          We&nbsp;have&nbsp;a&nbsp;vision&nbsp;for&nbsp;the&nbsp;future of construction.
-        </h1>
-        <br/><br/><br/>
-        <h2>Stunning structures, sustainably built</h2>
-        <br/><br/><br/>
-        <p>
-          <b>FOURTH WALL ARCHITECT</b> network of construction professionals rise to the challenges associated with a diverse buildings portfolio, 
-          bringing added value to every educational, institutional, residential, and commercial construction project. FOURTH WALL ARCHITECT offers 
-          substantial construction experience, competitive pricing, financial strength, integrity, and a commitment to your project that is supported 
-          by a foundation of quality and workplace safety.
-        </p>
-        <Link to='contact' href='contact' smooth={true} offset={-80} duration={500}>Talk to us</Link>
-      </div>
+const Construction = () => (
+  <section className="vs">
+    <figure>
+      <img src={building} alt="Multi-storey house design" loading="lazy" />
+    </figure>
+    <div>
+      <span>Our vision</span>
+      <h2>We have a vision for the <em>future of construction.</em></h2>
+      <h3>Stunning structures, sustainably built</h3>
+      <p>Fourth Wall Architect’s network of construction professionals rises to the challenges of a diverse building portfolio, bringing added value to every educational, institutional, residential and commercial project.</p>
+      <p>We offer substantial construction experience, competitive pricing, financial strength, integrity and a commitment to your project, supported by a foundation of quality and workplace safety.</p>
+      <ul>
+        <li>Educational</li>
+        <li>Institutional</li>
+        <li>Residential</li>
+        <li>Commercial</li>
+      </ul>
+      <a href="#contact">Talk to us <span aria-hidden="true">→</span></a>
     </div>
-  );
-};
+  </section>
+);
 
 export default Construction;

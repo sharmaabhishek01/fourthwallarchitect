@@ -7,6 +7,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Navbar, Hero, Contact } from './Components/Modern';
 import './Components/polish.css';
 import './Components/responsive.css';
+import './Components/theme.css';
 import Title from './Components/Title/Title';
 import { About, Services, Projects } from './Components/Sections';
 import { Testimonials, Footer } from './Components/Closing';
@@ -19,7 +20,7 @@ import BottomRightpopup from './Components/BottomRightpopup/BottomRightpopup';
 import Chatboat from './Components/Chatboat/Chatboat';
 import Offerser from './Components/Offerser/Offerser';
 import Loader from './Components/Loader/Loader';
-import Flipimage from './Components/Flipimage/Flipimage';
+import Flipimage from './Components/Flipimage/Showcase';
 import Flipcont from './Components/Flipcont/Flipcont';
 import TextImageSection from './Components/TextImageSection/TextImageSection';
 import Moreinfo from './Components/Moreinfo/Moreinfo';
@@ -65,13 +66,16 @@ const AppContent = () => {
                 <TextImageSection />
                 <br />
                 <Offerser />
-                <Title subTitle="" title={<span style={{ color: '#2a6265' }}>ARCHITECTURAL SOLUTIONS</span>} />
                 <Flipimage />
                 <Flipcont />
                 <JoinCommunity />
                 <Title subTitle="" title={<span style={{ color: '#2a6265' }}>GALLERY</span>} />
                 <Projects />
-                <Title subTitle="" title={<span style={{ color: '#2a6265' }}>The brain behind FourthWallArchitect</span>} />
+                <header className="th-head">
+                  <span>About</span>
+                  <h2>Who you’ll work with.</h2>
+                  <p>Meet your founder.</p>
+                </header>
                 <Team />
                 <Testimonials />
                 <Title subTitle="" title={<span style={{ color: '#2a6265' }}>CONTACT US</span>} />

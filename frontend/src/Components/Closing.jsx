@@ -3,7 +3,7 @@ import { Link } from 'react-scroll';
 import { Link as RouteLink, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faInstagram, faWhatsapp, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import logo from '../assets/one-or-logo-29.png';
+import logo from '../assets/logo-final-touch-12.png';
 import client1 from '../assets/sameer-sir.jpg';
 import client2 from '../assets/priyanshu-chaudhry.jpg';
 import client3 from '../assets/clint-3.jpg';
@@ -77,19 +77,29 @@ export const Footer = () => {
   return (
   <footer className="m-footer">
     <div className="cols">
-      <img src={logo} alt="Fourth Wall Architect" />
+      <div>
+        <div className="brand">
+          <span className="m-mark" style={{ backgroundImage: `url(${logo})` }} aria-hidden="true" />
+          <span className="m-word">Fourth Wall <small>Architect</small></span>
+        </div>
+        <p>Architecture, interior, exterior and construction services in Bihar.</p>
+      </div>
       <nav>
+        <h3>Explore</h3>
         {home ? quickLinks.map(([to, label, offset]) => (
           <Link key={to} to={to} href={`#${to}`} smooth offset={offset} duration={500}>{label}</Link>
         )) : <RouteLink to="/">Back to home</RouteLink>}
       </nav>
       <address>
-        Hajipur, Vaishali 844101<br />
+        <h3>Contact</h3>
+        <span>Hajipur, Vaishali 844101</span>
         <a href="tel:+917549091730">+91 75490 91730</a>
+        <a href="mailto:anupsharma202@gmail.com">anupsharma202@gmail.com</a>
       </address>
       <nav>
+        <h3>Follow us</h3>
         {socials.map(([name, icon, url]) => (
-          <a key={name} href={url} target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={icon} /> {name}</a>
+          <a key={name} href={url} target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={icon} fixedWidth /> {name}</a>
         ))}
       </nav>
     </div>

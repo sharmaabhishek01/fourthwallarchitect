@@ -1,53 +1,35 @@
 import React, { useState } from 'react';
-import '../middle.css';
-import Flipcount1 from '../../assets/Home-one1.jpg';
-import Flipcount2 from '../../assets/Home-two2.jpg';
-import Flipcount3 from '../../assets/Home-three3.jpg';
-import Flipcount4 from '../../assets/Home-four.jpg';
-import Flipcount5 from '../../assets/Home-five5.jpg';
-import Flipcount6 from '../../assets/House-six6.jpg';
-import Flipcount7 from '../../assets/House-seven7.jpg';
-import Flipcount8 from '../../assets/House-eight8.jpg';
+import './Gallery.css';
+
+const names = ['Home-one1', 'Home-two2', 'Home-three3', 'Home-four', 'Home-five5', 'House-six6', 'House-seven7', 'House-eight8'];
+const files = require.context('../../assets', false, /(Home|House)-[a-z0-9]+\.jpg$/);
+const photos = names.map((name) => files(`./${name}.jpg`));
 
 const Flipcont = () => {
-  const [showImages, setShowImages] = useState(false);
-
-  const handleButtonClick = () => {
-    setShowImages(!showImages);
-  };
+  const [showAll, setShowAll] = useState(false);
 
   return (
-    <div className="flipcont-container">
-      <br/>
-      <h2 className="flipcont-subtitle">From Imagination to Reality</h2>
-     
-      <br/><br/>
-      <p className="flipcont-description">
-        At Fourth Wall Architect, we turn your dreams into reality. From the initial spark of imagination to the final structure, 
-        our expert team guides you through every step of the process. Combining innovative design, technical expertise, 
-        and attention to detail, 
-        we transform creative concepts into functional, inspiring spaces tailored to your vision.
-      </p>
-      
-      {/* Button to show images */}
-      <button className="flipcont-button" onClick={handleButtonClick}>
-        {showImages ? 'Hide' : 'Show More'}
-      </button>
+    <section className="fc">
+      <span>Our process</span>
+      <h2>From Imagination <em>to Reality</em></h2>
+      <p className="fc-lead">From the first spark of imagination to the final structure, we guide you through every step.</p>
+      <ol className="fc-steps">
+        <li><b>Imagine</b>We listen to your vision and needs.</li>
+        <li><b>Design</b>Creative concepts, shaped with technical care.</li>
+        <li><b>Build</b>A functional, inspiring space made for you.</li>
+      </ol>
 
-      {/* Conditionally render the images */}
-      {showImages && (
-        <div className="flipcont-images">
-          {[Flipcount1, Flipcount2, Flipcount3, Flipcount4, Flipcount5, Flipcount6, Flipcount7, Flipcount8].map((src, index) => (
-            <img key={src} src={src} alt={`Project ${index + 1}`} className='flipcont-image' />
-          ))}
-        </div>
-      )}
-    </div>
+      <div id="fc-grid" className="fc-grid">
+        {photos.slice(0, showAll ? photos.length : 4).map((src, i) => (
+          <img key={src} src={src} alt={`Project ${i + 1}`} loading="lazy" />
+        ))}
+      </div>
+
+      <button type="button" aria-expanded={showAll} aria-controls="fc-grid" onClick={() => setShowAll(!showAll)}>
+        {showAll ? 'Show less' : 'View all 8 photos'}
+      </button>
+    </section>
   );
 };
 
 export default Flipcont;
-
-
-
-

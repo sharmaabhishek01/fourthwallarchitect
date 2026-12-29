@@ -11,32 +11,39 @@ const number = (key) => Number(key.match(/\d+/)[0]);
 const photos = files.keys().sort((a, b) => number(a) - number(b)).map(files);
 
 export const About = ({ setPlayState }) => (
-  <section className="m-section m-about about">
+  <section className="m-section m-about about" id="about">
     <button className="m-media" onClick={() => setPlayState(true)} aria-label="Play video">
-      <img src={house} alt="A house designed by Fourth Wall Architect" />
+      <img src={house} alt="Arched doorway, About us video preview" />
       <span aria-hidden="true" />
     </button>
     <div>
-      <h2>About us</h2>
-      <p>Welcome to Fourth Wall Architect! We're a passionate team of architects and designers committed to innovative, sustainable design solutions. From sleek modern homes to iconic commercial spaces, we create environments that inspire and endure. Let's build something extraordinary together.</p>
-      <p>Modern architecture prioritizes functionality, simplicity, and innovation, often incorporating clean lines, open spaces, and sustainable materials for contemporary living environments.</p>
-      <p>Architecture and design bring creativity and function together, turning imagination into spaces that shape the world we live in.</p>
+      <span className="m-eyebrow">Who we are</span>
+      <h2>About <em>us</em></h2>
+      <p className="m-lead">We’re a passionate team of architects and designers committed to innovative, sustainable design.</p>
+      <p>From sleek modern homes to commercial spaces, we bring creativity and function together, turning imagination into places that inspire and endure.</p>
+      <ul>
+        <li>Clean lines</li>
+        <li>Open spaces</li>
+        <li>Sustainable materials</li>
+      </ul>
+      <a href="#contact">Let’s build together <span aria-hidden="true">→</span></a>
     </div>
   </section>
 );
 
 export const Services = () => (
-  <section className="m-section">
-    <h2>Interior, exterior and construction</h2>
+  <section className="m-section m-serv">
+    <span className="m-eyebrow">What we offer</span>
+    <h2>Interior, exterior <em>and construction</em></h2>
     <div className="m-services">
       {[
-        ['/construction', construction, 'Building construction'],
-        ['/interior', interior, 'Interior'],
-        ['/exterior', exterior, 'Exterior'],
-      ].map(([to, src, label]) => (
+        ['/construction', construction, 'Building construction', 'Residential, commercial and institutional projects, from planning to handover.'],
+        ['/interior', interior, 'Interior', 'Homes and workplaces planned for comfort, function and style.'],
+        ['/exterior', exterior, 'Exterior', 'Façades, landscaping and lighting that shape the first impression.'],
+      ].map(([to, src, label, text]) => (
         <Link key={to} to={to}>
           <img src={src} alt="" />
-          <span>{label}</span>
+          <span><b>{label}</b><small>{text}</small><i>Explore →</i></span>
         </Link>
       ))}
     </div>

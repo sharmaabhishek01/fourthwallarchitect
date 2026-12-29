@@ -1,45 +1,50 @@
+import React from 'react';
+import './Vastu.css';
+import image from '../../assets/vastu-23.png';
 
-import React from "react";
-import "../middle.css";
-import Consti from '../../assets/vastu-23.png';
+const skills = [
+  ['Scale', 'True scale and reduced scale'],
+  ['Linear measurement', 'Using a metric tape'],
+  ['Angular measurement', 'Using a magnetic compass'],
+  ['Geometry for drafting', ''],
+  ['Unit of drawing and measurement', ''],
+];
 
-const VastuPlan = () => {
-  return (
-    <div className="vastu-container">
-      <div className="vastu-left animate-fade">
-        <img src={Consti} alt="Vastu design" className="vastu-image" />
-      </div>
-      <div className="vastu-right animate-slide">
-        <h2>Vastu house plan</h2>
-        <p>
-          <strong>
-            ( Necessary skills / Knowledge required to create a vastu house plan.
-            Accurate direction and measurement are the primary requirements for a perfect house map)
-          </strong>
-        </p>
+const VastuPlan = () => (
+  <section className="vp">
+    <header>
+      <span>Vastu Shastra</span>
+      <h2>Vastu <em>House Plan</em></h2>
+      <p>Accurate direction and measurement are the foundation of a well-planned house.</p>
+    </header>
 
-        <p>
-        To create the house design per vastu shastra, it is necessary to have adequate skills in Indian vastu vidya and engineering geometry. 
-       It is not that you must be an architect or civil engineer to make vastu house plans. If you have the proper knowledge of engineering geometry, 
-       then you can create a home plan as per vastu.
-        </p>
-
+    <div className="vp-main">
+      <img src={image} alt="Vastu house plan diagram" loading="lazy" />
+      <div>
+        <p>Designing a home according to Vastu Shastra calls for a sound understanding of traditional Vastu Vidya and engineering geometry. Our team brings both together to plan homes that are practical, well measured and aligned with Vastu principles.</p>
+        <h3>Skills and knowledge required</h3>
         <ol>
-          <li><strong>Scale</strong> (True scale and reduced scale)</li>
-          <li><strong>Linear measurement</strong> (By metric tape)</li>
-          <li><strong>Angular measurement</strong> (By magnetic compass)</li>
-          <li><strong>Geometry for drafting</strong></li>
-          <li><strong>Unit of drawing and measurement</strong></li>
+          {skills.map(([name, note]) => (
+            <li key={name}><div><b>{name}</b>{note && <small>{note}</small>}</div></li>
+          ))}
         </ol>
-
-        <h3>Vastu shastra principles for house design (Vastu for house plan)</h3>
-        <p>
-        Indian vastu shastra has detailed descriptions of design principles, layout, measurements, ground preparation, space arrangement and planning, and spatial geometry. It can be decoded to steps of vastu for house plan. Now, how do we apply this Ancient science of architecture to design a modern house? Before creating a vastu house plan, 
-                  it helps to understand the principles of vastu vidya.
-        </p>
       </div>
     </div>
-  );
-};
+
+    <div className="vp-note">
+      <h3>Vastu Shastra <em>principles</em> for house design</h3>
+      <div>
+        <p>Indian Vastu Shastra describes these principles in detail, and they can be translated into clear steps for planning a house.</p>
+        <ul>
+          {['Design', 'Layout', 'Measurement', 'Ground preparation', 'Space planning', 'Spatial geometry'].map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p>Understanding the principles of Vastu Vidya first helps us apply this ancient science of architecture to a modern home.</p>
+        <a href="#contact">Discuss your house plan <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+);
 
 export default VastuPlan;

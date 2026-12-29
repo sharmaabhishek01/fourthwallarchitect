@@ -6,11 +6,20 @@ import './intro.css';
 
 export const Intro = () => (
   <section className="m-intro">
-    <h2><small>A new way of building</small>What's Fourth Wall Architect?</h2>
+    <div className="in-head">
+      <small>A new way of building</small>
+      <h2>What’s <em>Fourth Wall Architect?</em></h2>
+      <a href="#contact">Start your project <span aria-hidden="true">→</span></a>
+    </div>
     <div>
-      <p>Fourth Wall Architect is a leading architectural firm specializing in the art and science of designing innovative, sustainable, and functional spaces. We believe that architecture should not only be aesthetically captivating but also serve the needs of modern living while respecting the environment. Our expertise spans across interior and exterior designs, offering a seamless blend of creativity and practicality in every project.</p>
-      <p>At Fourth Wall Architect, we pride ourselves on delivering bespoke architectural solutions tailored to the unique vision of each client. Whether it’s residential, commercial, or urban projects, we focus on enhancing the structural integrity and visual appeal of spaces. Our team of highly skilled architects and designers work collaboratively to transform ideas into reality, ensuring the highest standards of quality, efficiency, and sustainability.</p>
-      <p>Our commitment to innovation drives us to explore new materials, technologies, and design principles, constantly pushing the boundaries of what’s possible in architecture. With a deep understanding of Vastu Shastra and contemporary design trends, Fourth Wall Architect brings timeless elegance and cutting-edge solutions together to create spaces that inspire and endure.</p>
+      <p className="in-lead">We design innovative, sustainable and functional spaces that look beautiful, serve modern living and respect the environment.</p>
+      <p>Whether your project is residential, commercial or urban, our architects and designers work together to turn your ideas into reality, with solutions tailored to your vision.</p>
+      <ul>
+        <li><b>Interior and exterior</b>Creativity and practicality in every project.</li>
+        <li><b>Tailored solutions</b>Designed around each client’s needs.</li>
+        <li><b>Vastu and modern design</b>Timeless principles, contemporary style.</li>
+        <li><b>Sustainable thinking</b>New materials, used with care.</li>
+      </ul>
     </div>
   </section>
 );
@@ -26,9 +35,17 @@ export const TeamBanner = () => {
   }, []);
 
   return (
-    <section className="m-banner">
-      {photos.map((src, i) => <img key={src} src={src} alt="" className={i === current ? 'on' : ''} />)}
-      <p>We are a team of over <b>20</b> professionals specializing in architecture and structural design. Our expertise covers interior and exterior spaces, ensuring innovative and sustainable designs for our clients.</p>
+    <section className="tb">
+      <div className="tb-text">
+        <span>Our team</span>
+        <h2>Built by <em>professionals</em></h2>
+        <strong>20+</strong>
+        <p>We are a team of over 20 professionals specializing in architecture and structural design. Our expertise covers interior and exterior spaces, ensuring innovative and sustainable designs for our clients.</p>
+        <a href="#contact">Work with us <span aria-hidden="true">→</span></a>
+      </div>
+      <div className="tb-media">
+        {photos.map((src, i) => <img key={src} src={src} alt="" className={i === current ? 'on' : ''} />)}
+      </div>
     </section>
   );
 };

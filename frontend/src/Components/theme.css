@@ -1,0 +1,27 @@
+/* One look for the whole site: charcoal, gold and serif headings. Imported last. */
+
+/* Headings */
+body .title h2,body .title h2 span{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:#16181c!important}
+body .title h2{font-size:clamp(34px,5vw,58px);line-height:1.1;text-align:center}
+body .title h2::after{content:"";display:block;width:72px;height:3px;margin:12px auto 0;background:#daa520}
+body .m-contact h2,body .m-quotes h2,body .download-title,body .community-container h2,body .svc-body h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+body .m-contact h2,body .m-quotes h2,body .download-title,body .svc-body h1,body .svc-body h2,body .svc-body h4{color:#16181c}
+
+/* Text accents */
+body .m-contact .info,body .info-popup-body a,body .m-quotes figcaption{color:#16181c}
+body .m-contact input:focus,body .m-contact textarea:focus{outline-color:#daa520}
+
+/* Buttons */
+body .m-contact button,body .download-link,body .m-more{background:#16181c;border-color:#16181c;color:#fff;border-radius:4px;font-weight:600}
+body .join-btn{background:#daa520;color:#16181c;border-radius:4px;font-weight:600}
+
+/* Panels */
+body .download-container{background:#fff;border-top:3px solid #daa520;border-radius:12px;box-shadow:0 18px 44px #16181c14}
+body .community-container{background:#16181c;border-radius:12px}
+body .loader{border-color:#16181c33;border-top-color:#daa520}
+
+@media (max-width:600px){
+body .title h2{font-size:32px}
+body .download-container,body .community-container{margin-block:40px;padding:32px 18px}
+body .download-link,body .join-btn,body .m-contact button{display:block;width:100%;text-align:center}
+}

@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-scroll';
 import Logo from '../assets/logo-final-touch-12.png';
 import video from '../assets/video2.mp4';
 import './modern.css';
 
 const links = [
-  ['home-container', 'Home', 0],
-  ['about', 'About us', -20],
-  ['project-section', 'Gallery', -170],
-  ['contact', 'Contact us', -80],
+  ['home-container', 'Home'],
+  ['about', 'About us'],
+  ['project-section', 'Gallery'],
+  ['contact', 'Contact us'],
 ];
 
 export const Navbar = () => {
@@ -22,17 +21,38 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => {
+      if (e.type === 'keydown' ? e.key === 'Escape' : !e.target.closest('.m-nav')) setOpen(false);
+    };
+    document.addEventListener('keydown', close);
+    document.addEventListener('pointerdown', close);
+    return () => {
+      document.removeEventListener('keydown', close);
+      document.removeEventListener('pointerdown', close);
+    };
+  }, [open]);
+
+  const go = (event, id) => {
+    event.preventDefault();
+    setOpen(false);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  };
+
   return (
     <nav className={`m-nav ${solid || open ? 'solid' : ''}`}>
-      <Link to="home-container" smooth duration={500}>
-        <img src={Logo} alt="Fourth Wall Architect" />
-      </Link>
+      <a className="m-brand" href="#home-container" onClick={(e) => go(e, 'home-container')}>
+        <span className="m-mark" style={{ backgroundImage: `url(${Logo})` }} aria-hidden="true" />
+        <span className="m-word">Fourth Wall <small>Architect</small></span>
+      </a>
       <ul className={open ? 'open' : ''}>
-        {links.map(([to, label, offset]) => (
+        {links.map(([to, label]) => (
           <li key={to}>
-            <Link to={to} href={`#${to}`} smooth offset={offset} duration={500} onClick={() => setOpen(false)}>
+            <a href={`#${to}`} onClick={(e) => go(e, to)}>
               {label}
-            </Link>
+            </a>
           </li>
         ))}
       </ul>
@@ -47,8 +67,12 @@ export const Hero = () => (
   <header className="m-hero home-container" id="home-container">
     <video autoPlay loop muted playsInline src={video} />
     <div>
-      <h1><span>A new way</span><span>of building.</span></h1>
       <p>Hand of Dreams</p>
+      <h1><span>A new way</span><span>of building.</span></h1>
+      <nav className="m-cta" aria-label="Quick actions">
+        <a href="#project-section">View our work</a>
+        <a href="#contact">Talk to us</a>
+      </nav>
     </div>
   </header>
 );
@@ -67,7 +91,7 @@ export const Contact = () => {
     try {
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
       const json = await res.json();
-      setResult(json.message);
+      setResult(json.success ? 'Thank you! Your message has been sent.' : 'Could not send your message. Please try again or call us.');
       if (json.success) form.reset();
     } catch (error) {
       console.error(error);
@@ -86,12 +110,13 @@ export const Contact = () => {
         <a className="info" href="tel:+917549091730">+91 7549091730</a>
       </div>
       <form onSubmit={onSubmit}>
-        <label>Your name<input name="name" autoComplete="name" required /></label>
-        <label>Phone number<input type="tel" name="phone" autoComplete="tel" required /></label>
+        <input type="checkbox" name="botcheck" tabIndex="-1" autoComplete="off" style={{ display: 'none' }} />
+        <label>Your name<input name="name" autoComplete="name" placeholder="Full name" minLength="2" maxLength="60" required /></label>
+        <label>Phone number<input type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" pattern="[0-9+ \-]{10,16}" title="Enter a valid phone number, at least 10 digits" required /></label>
         <label>Email (optional)<input type="email" name="email" autoComplete="email" /></label>
-        <label>Message<textarea name="message" rows="5" required /></label>
+        <label>Message<textarea name="message" rows="5" placeholder="Tell us about your plot, project type and budget" maxLength="1000" required /></label>
         <button disabled={sending}>{sending ? 'Sending…' : 'Send message'}</button>
-        <span role="status">{result}</span>
+        <span role="status" className={result.startsWith('Thank') ? 'ok' : 'error'}>{result}</span>
       </form>
     </section>
   );

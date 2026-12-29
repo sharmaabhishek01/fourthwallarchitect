@@ -1,18 +1,51 @@
-.m-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;padding:80px 0}
-.m-intro h2{font-size:clamp(32px,4vw,52px);font-weight:300;line-height:1.15;color:#2a6265}
+.m-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:start;max-width:1140px;margin:0 auto;padding:80px 0;color:#4a4f57}
+.m-intro small{display:block;margin-bottom:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8a6a12}
+.m-intro h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(38px,5.5vw,66px);font-weight:600;line-height:1.08;color:#16181c}
+.m-intro h2 em{display:block;font-family:inherit;font-weight:500;color:#a67c12}
+.m-intro .in-head a{display:inline-block;margin-top:28px;padding:14px 28px;border-radius:4px;background:#16181c;color:#fff;font-weight:600}
 .m-intro p{line-height:1.8;margin-bottom:16px}
-.m-intro small{display:block;margin-bottom:12px;font-size:16px;color:#8a6a12}
+.m-intro .in-lead{font-size:clamp(19px,2vw,23px);line-height:1.6;color:#16181c}
+.m-intro ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:28px;list-style:none}
+.m-intro li{padding:18px 0;border-top:1px solid #d9dbe0;font-size:15px;line-height:1.6}
+.m-intro li b{display:block;margin-bottom:4px;font-size:17px;color:#16181c}
+@media(max-width:860px){.m-intro{grid-template-columns:minmax(0,1fr);gap:32px;max-width:600px}}
+@media(max-width:420px){.m-intro ul{grid-template-columns:minmax(0,1fr)}.m-intro .in-head a{display:block;text-align:center}}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);max-width:1140px;margin:40px auto;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 60px #16181c1f}
+.tb-text{padding:48px 40px;background:#16181c;color:#c9ccd1;line-height:1.8}
+.tb-text>span:not([aria-hidden]){font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e6c65c}
+.tb h2{margin:6px 0 20px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(32px,3.8vw,46px);font-weight:600;line-height:1.12;color:#fff}
+.tb h2 em{font-family:inherit;font-weight:500;color:#e6c65c}
+.tb strong{display:block;margin-bottom:8px;font-size:56px;font-weight:300;line-height:1;color:#daa520}
+.tb a{display:inline-block;margin-top:24px;padding:12px 24px;border-radius:4px;background:#fff;color:#16181c;font-weight:600}
+.tb a:focus-visible{outline:2px solid #daa520;outline-offset:3px}
+.tb-media{position:relative;min-height:420px}
+.tb-media img{position:absolute;inset:0;width:100%;height:100%;padding:16px;object-fit:contain;opacity:0;transition:opacity 1.2s}
+.tb-media img.on{opacity:1}
+@media(max-width:860px){.tb{grid-template-columns:minmax(0,1fr);max-width:600px}.tb-media{order:-1;min-height:0;aspect-ratio:4/3}.tb-text{padding:32px 22px}}
+@media(max-width:420px){.tb a{display:block;text-align:center}}
+@media(prefers-reduced-motion:reduce){.tb-media img{transition:none}}
+
 .m-banner{position:relative;height:440px;border-radius:8px;overflow:hidden;color:#fff;margin:40px 0}
 .m-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
 .m-banner img.on{opacity:1}
 .m-banner p{position:absolute;inset:auto 0 0;padding:80px 28px 28px;font-size:20px;line-height:1.6;background:linear-gradient(transparent,#0b2a2ce6)}
 
-.profile-card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;padding:48px 0;text-align:left}
-.profile-card .team-img{width:100%;border-radius:8px}
-.profile-card .profile-name{font-size:22px;color:#2a6265;margin-top:12px}
-.profile-card .social-links{display:flex;gap:16px;font-size:26px;margin-bottom:16px}
-.profile-card .social-links a{color:#2a6265}
+.profile-card{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:start;gap:48px;padding:48px 0;text-align:left}
+.profile-card .profile-image{padding:24px 16px 16px;background:#fff;border-radius:6px;overflow:hidden;border:1px solid #dde6e6;box-shadow:0 18px 44px #12383a1f}
+.profile-card .team-img{pointer-events:none;user-select:none;display:block;width:100%;max-width:200px;margin:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center top;border:4px solid #daa520;filter:saturate(.92) contrast(1.03)}
+.profile-card .profile-name{font-size:24px;color:#2a6265;margin-top:16px;text-align:center}
+.profile-card .profile-name span{display:block;margin-top:6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#8a6a12}
+.profile-card .social-links{display:flex;gap:16px;font-size:28px;margin-bottom:16px}
+.profile-card .social-links a{color:#2a6265;padding:4px}
+.profile-card .profile-content{padding:32px;background:#fff;border-left:4px solid #daa520;border-radius:6px;box-shadow:0 18px 44px #12383a14;color:#33474a}
+.profile-card .profile-description>p{font-size:19px;color:#12383a}
+.profile-card .profile-description>p::first-letter{float:left;margin:6px 10px 0 0;font-size:56px;line-height:1;color:#2a6265}
+.profile-card details p{padding-top:8px;border-top:1px solid #e3ebeb}
+@media(max-width:420px){.profile-card .profile-content{padding:20px 16px}.profile-card .profile-description>p{font-size:17px}}
+.profile-card .profile-description{height:380px;overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:#2a6265 transparent}
 .profile-card p{line-height:1.8;margin-bottom:16px}
-.profile-card summary{cursor:pointer;color:#2a6265;margin-bottom:16px}
-@media(max-width:760px){.profile-card{grid-template-columns:1fr}}
+.profile-card{max-width:1080px;margin-inline:auto}
+@media(min-width:861px){.profile-card .profile-image{position:sticky;top:104px;align-self:start}}
+.profile-card summary{cursor:pointer;color:#2a6265;font-weight:600;padding:8px 0;margin-bottom:8px}
+@media(max-width:860px){.profile-card{grid-template-columns:minmax(0,1fr);gap:24px;max-width:600px;margin-inline:auto;padding:32px 0}.profile-card .profile-image{width:100%;max-width:220px;margin-inline:auto}.profile-card .social-links{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.m-banner img{transition:none}}
