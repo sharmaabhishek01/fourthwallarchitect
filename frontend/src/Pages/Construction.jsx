@@ -5,6 +5,7 @@ import img2 from '../assets/teams-today3.png';
 import img3 from '../assets/Home-for64.png';
 import { Footer } from '../Components/Closing';
 import './service.css';
+import { PageNav, MoreServices } from './ServiceParts';
 
 const images = [img1, img2, img3];
 const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%' };
@@ -34,6 +35,8 @@ const steps = [
 const Construction = () => {
   const [current, setCurrent] = useState(0);
 
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
   useEffect(() => {
     const interval = setInterval(() => setCurrent((prev) => (prev + 1) % images.length), 5000);
     return () => clearInterval(interval);
@@ -46,12 +49,13 @@ const Construction = () => {
           <img key={src} src={src} alt="" style={{ ...fill, objectFit: 'cover', opacity: i === current ? 1 : 0, transition: 'opacity 1s' }} />
         ))}
         <div>
-          <Link to="/">&larr; Back to Home</Link>
+          <Link to="/"><span aria-hidden="true">&larr;</span>Back to Home</Link>
           <h1>Construction Services</h1>
           <p>We provide top-tier building construction services for residential, commercial, and industrial projects. Our expertise ensures safety, sustainability, and modern design.</p>
         </div>
       </header>
 
+      <PageNav />
       <main className="svc-body">
         <h2>Why Choose Our Construction Services?</h2>
         <p>At Fourth Wall Architect, we bring years of experience and a commitment to excellence in every project we undertake. From foundational planning to finishing touches, we ensure quality, durability, and client satisfaction. Our team is composed of licensed professionals who prioritize safety, compliance, and design innovation.</p>
@@ -70,6 +74,7 @@ const Construction = () => {
         <p>Here’s a snapshot of how we approach each project:</p>
         <ol>{steps.map(([title, text]) => <li key={title}><b>{title}.</b> {text}</li>)}</ol>
       </main>
+      <MoreServices />
       <Footer />
     </>
   );

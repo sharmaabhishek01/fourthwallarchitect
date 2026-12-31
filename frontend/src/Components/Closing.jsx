@@ -47,19 +47,28 @@ export const Counter = () => {
   );
 };
 
+// [name, photo, photo width, photo height, face crop, review]
 const reviews = [
-  ['Sameer Zaidi', client1, 'Fourth Wall Architect brought our vision to life with stunning design and great attention to detail. Their professionalism made the process effortless.'],
-  ['Priyanshu Chaudhry', client2, 'Fourth Wall Architect delivered exceptional design solutions for my project. Their creativity exceeded our expectations. Highly recommended!'],
-  ['Prince Singh', client3, "Fourth Wall Architect provided outstanding designs and service. We're extremely satisfied with their work!"],
+  ['Sameer Zaidi', client1, 1920, 1536, '302 24 960 960', 'Fourth Wall Architect brought our vision to life with stunning design and great attention to detail. Their professionalism made the process effortless.'],
+  ['Priyanshu Chaudhry', client2, 1380, 1452, '431 200 380 380', 'Fourth Wall Architect delivered exceptional design solutions for my project. Their creativity exceeded our expectations. Highly recommended!'],
+  ['Prince Singh', client3, 1895, 1920, '590 0 620 620', "Fourth Wall Architect provided outstanding designs and service. We're extremely satisfied with their work!"],
 ];
 
 export const Testimonials = () => (
-  <section className="m-quotes">
-    <h2>What our clients say</h2>
-    {reviews.map(([name, photo, text]) => (
+  <section className="tm">
+    <header>
+      <span>Testimonials</span>
+      <h2>What our <em>clients say</em></h2>
+    </header>
+    {reviews.map(([name, photo, width, height, crop, text]) => (
       <figure key={name}>
         <blockquote>{text}</blockquote>
-        <figcaption><img src={photo} alt="" />{name}</figcaption>
+        <figcaption>
+          <svg viewBox={crop} aria-hidden="true">
+            <image href={photo} width={width} height={height} />
+          </svg>
+          <div><b>{name}</b><small>Client</small></div>
+        </figcaption>
       </figure>
     ))}
   </section>
@@ -76,6 +85,10 @@ export const Footer = () => {
   const home = useLocation().pathname === '/';
   return (
   <footer className="m-footer">
+    <div className="ft-cta">
+      <h2>Let’s build something <em>that lasts.</em></h2>
+      <a href="https://wa.me/917549091730" target="_blank" rel="noopener noreferrer">Start a conversation <span aria-hidden="true">→</span></a>
+    </div>
     <div className="cols">
       <div>
         <div className="brand">

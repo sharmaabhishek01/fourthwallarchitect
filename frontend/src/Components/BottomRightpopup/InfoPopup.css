@@ -1,0 +1,23 @@
+.nip{position:fixed;left:20px;bottom:20px;z-index:90;width:300px;padding:24px;border-radius:14px;border-top:3px solid #daa520;background:#16181c;color:#c9ccd1;box-shadow:0 20px 50px #00000059;animation:nip-in .6s 4s both}
+.nip>span{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e6c65c}
+.nip h3{margin:6px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:600;line-height:1.15;color:#fff}
+.nip h3 em{font-family:inherit;font-weight:500;color:#e6c65c}
+.nip p{margin-bottom:18px;font-size:14px;line-height:1.6}
+.nip-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#fff;font-size:22px;cursor:pointer}
+.nip-close:hover{background:#ffffff1f}
+.nip a{display:block;text-align:center;cursor:pointer;font-weight:600}
+.nip .nip-main{padding:12px;border-radius:6px;background:#daa520;color:#16181c}
+.nip .nip-link{padding:12px 4px 0;font-size:14px;color:#fff}
+.nip a:focus-visible,.nip button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes nip-in{from{opacity:0;transform:translateY(24px)}}
+
+/* Phones: a compact bar that leaves room for the chat button */
+@media(max-width:600px){
+.nip{left:12px;bottom:12px;width:min(250px,calc(100vw - 100px));padding:16px}
+.nip>span,.nip p{display:none}
+.nip h3{margin:0 0 12px;font-size:23px;padding-right:28px}
+.nip .nip-main{padding:10px;font-size:14px}
+.nip .nip-link{padding-top:8px;font-size:13px}
+}
+@media(max-height:500px){.nip{display:none}}
+@media(prefers-reduced-motion:reduce){.nip{animation:none}}

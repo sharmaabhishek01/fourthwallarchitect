@@ -5,6 +5,7 @@ import img2 from '../assets/House-eight8.jpg';
 import img3 from '../assets/Home-five5.jpg';
 import { Footer } from '../Components/Closing';
 import './service.css';
+import { PageNav, MoreServices } from './ServiceParts';
 
 const images = [img1, img2, img3];
 const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%' };
@@ -42,6 +43,8 @@ const list = (items) => <ul>{items.map((item) => <li key={item}>{item}</li>)}</u
 const Exterior = () => {
   const [current, setCurrent] = useState(0);
 
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
   useEffect(() => {
     const interval = setInterval(() => setCurrent((prev) => (prev + 1) % images.length), 5000);
     return () => clearInterval(interval);
@@ -54,12 +57,13 @@ const Exterior = () => {
           <img key={src} src={src} alt="" style={{ ...fill, objectFit: 'cover', opacity: i === current ? 1 : 0, transition: 'opacity 1s' }} />
         ))}
         <div>
-          <Link to="/">&larr; Back to Home</Link>
+          <Link to="/"><span aria-hidden="true">&larr;</span>Back to Home</Link>
           <h1>Exterior Services</h1>
           <p>We design facades, landscapes and lighting that improve the look, function and long-term durability of your building.</p>
         </div>
       </header>
 
+      <PageNav />
       <main className="svc-body">
         <h2>Why Choose Our Exterior Services?</h2>
         <h4>Exterior Design Services – Shaping First Impressions with Fourth Wall Architect</h4>
@@ -100,6 +104,7 @@ const Exterior = () => {
         <p>From modern white cubic homes with wooden accents in Patna, to brick-textured commercial spaces in Gaya, to lush green exterior garden layouts in Muzaffarpur — our portfolio reflects the range and refinement of our exterior work.</p>
         <p><Link to="/">Check out our Gallery</Link> to see how we’ve turned ordinary buildings into architectural statements.</p>
       </main>
+      <MoreServices />
       <Footer />
     </>
   );

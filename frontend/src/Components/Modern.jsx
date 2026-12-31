@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Logo from '../assets/logo-final-touch-12.png';
-import video from '../assets/video2.mp4';
+import video from '../assets/video3.mp4';
 import './modern.css';
 
 const links = [
@@ -103,17 +103,20 @@ export const Contact = () => {
 
   return (
     <section className="m-contact" id="contact">
-      <div>
-        <h2>Send a message</h2>
-        <p>Tell us about your project, or reach us directly.</p>
-        <a className="info" href="mailto:anupsharma202@gmail.com">anupsharma202@gmail.com</a>
-        <a className="info" href="tel:+917549091730">+91 7549091730</a>
+      <div className="ct-info">
+        <span className="ct-label">Contact us</span>
+        <h2>Let’s talk about <em>your project</em></h2>
+        <p>Send us a few details, or reach us directly.</p>
+        <a href="tel:+917549091730"><small>Call</small>+91 75490 91730</a>
+        <a href="https://wa.me/917549091730" target="_blank" rel="noopener noreferrer"><small>WhatsApp</small>Chat with us</a>
+        <a href="mailto:anupsharma202@gmail.com"><small>Email</small>anupsharma202@gmail.com</a>
+        <address><small>Office</small>Hajipur, Vaishali 844101</address>
       </div>
       <form onSubmit={onSubmit}>
         <input type="checkbox" name="botcheck" tabIndex="-1" autoComplete="off" style={{ display: 'none' }} />
         <label>Your name<input name="name" autoComplete="name" placeholder="Full name" minLength="2" maxLength="60" required /></label>
         <label>Phone number<input type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" pattern="[0-9+ \-]{10,16}" title="Enter a valid phone number, at least 10 digits" required /></label>
-        <label>Email (optional)<input type="email" name="email" autoComplete="email" /></label>
+        <label>Email (optional)<input type="email" name="email" autoComplete="email" placeholder="you@example.com" /></label>
         <label>Message<textarea name="message" rows="5" placeholder="Tell us about your plot, project type and budget" maxLength="1000" required /></label>
         <button disabled={sending}>{sending ? 'Sending…' : 'Send message'}</button>
         <span role="status" className={result.startsWith('Thank') ? 'ok' : 'error'}>{result}</span>

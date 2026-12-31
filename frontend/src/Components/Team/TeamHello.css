@@ -16,11 +16,19 @@
 .th-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;background:#141414;color:#fff;font-weight:600}
 .th-actions small{display:block;margin-bottom:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
 .th-icon{display:inline-block;padding:4px 0;font-size:20px;color:#555}
-.th-photo{align-self:end;justify-self:end;width:100%;height:100%;max-height:600px;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.05) brightness(1.06);-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.th-photo{align-self:end;justify-self:end;width:100%;height:100%;max-height:600px;object-fit:cover;object-position:center top;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 55%,transparent 100%)}
+
+.th-card .th-photo.th-cut{height:auto;max-height:620px;object-fit:contain;object-position:center bottom;padding-top:32px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+@media(max-width:860px){.th-card .th-photo.th-cut{height:380px;padding-top:24px}}
+
+/* No card: the founder section sits directly on the page */
+.th-card.th-card{background:transparent;box-shadow:none;rotate:0deg;overflow:visible}
+.th-card .th-text{padding-left:0}
+@media(max-width:860px){.th-card .th-text{padding:8px 0 32px}}
 
 @media(max-width:860px){
 .th-card{grid-template-columns:minmax(0,1fr);max-width:560px;rotate:0deg}
-.th-photo{order:-1;justify-self:stretch;height:360px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.th-photo{order:-1;justify-self:stretch;height:360px}
 .th-text{padding:8px 24px 32px}
 .th-text h3{font-size:30px}
 }

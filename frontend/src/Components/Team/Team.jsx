@@ -1,7 +1,11 @@
 import React from 'react';
 import { FaLinkedin, FaWhatsapp } from 'react-icons/fa';
-import photo from '../../assets/finalpic.jpeg';
 import './TeamHello.css';
+
+// Uses the background-free photo when it is present, otherwise the original
+const files = require.context('../../assets', false, /finalpic(-cutout)?\.(png|jpeg)$/);
+const cutout = files.keys().includes('./finalpic-cutout.png');
+const photo = files(cutout ? './finalpic-cutout.png' : './finalpic.jpeg');
 
 const ProfileCard = () => (
   <article className="th-card">
@@ -27,7 +31,7 @@ const ProfileCard = () => (
       </div>
     </div>
 
-    <img className="th-photo" src={photo} alt="Anup Sharma, founder of Fourth Wall Architect" />
+    <img className={cutout ? 'th-photo th-cut' : 'th-photo'} src={photo} alt="Anup Sharma, founder of Fourth Wall Architect" />
   </article>
 );
 

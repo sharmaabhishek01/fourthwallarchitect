@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../extras.css";
+import "./InfoPopup.css";
 import { Link } from "react-scroll";
 
 const BottomRightpopup = () => {
@@ -12,43 +12,20 @@ const BottomRightpopup = () => {
   return (
     <>
       {showPopup && (
-        <div className="info-popup-container">
-          <div className="info-popup-header">
-            <button className="info-popup-close-btn" onClick={closePopup}>
-              ×
-            </button>
-          </div>
-          <div className="info-popup-body">
-            <Link
-              to="contact"
-              smooth={true}
-              offset={-80}
-              duration={500}
-              className="info-popup-title"
-            >
-              Need more info?
-            </Link>
-            <br />
-            <br />
-            {/* Ensure the Broucher.pdf file is placed in the 'public' folder */}
-           
-            <a
-              href="/Broucher.pdf"
-              download="Fourth_Wall_Architect_Brochure"
-              className="download-link"
-            >
-              Download Brochure
-            </a>
-        
-            <br/>
-            <br/>
-            <p>
-              <Link to="contact" smooth={true} offset={-80} duration={500}>
-                Ask us your question
-              </Link>
-            </p>
-          </div>
-        </div>
+        <aside className="nip" aria-label="Need more info?">
+          <button type="button" className="nip-close" onClick={closePopup} aria-label="Close">
+            ×
+          </button>
+          <span>Fourth Wall Architect</span>
+          <h3>Need more <em>info?</em></h3>
+          <p>Get our brochure or ask us about your project.</p>
+          <a className="nip-main" href="/Broucher.pdf" download="Fourth_Wall_Architect_Brochure">
+            Download brochure
+          </a>
+          <Link className="nip-link" to="contact" href="#contact" smooth={true} offset={-80} duration={500}>
+            Ask us your question →
+          </Link>
+        </aside>
       )}
     </>
   );

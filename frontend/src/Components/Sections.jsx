@@ -37,13 +37,14 @@ export const Services = () => (
     <h2>Interior, exterior <em>and construction</em></h2>
     <div className="m-services">
       {[
-        ['/construction', construction, 'Building construction', 'Residential, commercial and institutional projects, from planning to handover.'],
         ['/interior', interior, 'Interior', 'Homes and workplaces planned for comfort, function and style.'],
         ['/exterior', exterior, 'Exterior', 'Façades, landscaping and lighting that shape the first impression.'],
-      ].map(([to, src, label, text]) => (
+        ['/construction', construction, 'Building construction', 'Residential, commercial and institutional projects, from planning to handover.'],
+      ].map(([to, src, label, text], i) => (
         <Link key={to} to={to}>
           <img src={src} alt="" />
-          <span><b>{label}</b><small>{text}</small><i>Explore →</i></span>
+          <em aria-hidden="true">{`0${i + 1}`}</em>
+          <span><b>{label}</b><small>{text}</small><i aria-hidden="true">↗</i></span>
         </Link>
       ))}
     </div>
@@ -51,9 +52,15 @@ export const Services = () => (
 );
 
 export const Projects = () => {
-  const [count, setCount] = useState(8);
+  const [count, setCount] = useState(10);
   const [active, setActive] = useState(null);
   const box = useRef(null);
+  const touchX = useRef(0);
+
+  const onTouchEnd = (e) => {
+    const moved = e.changedTouches[0].clientX - touchX.current;
+    if (Math.abs(moved) > 50) step(moved < 0 ? 1 : -1);
+  };
 
   const open = (index) => {
     setActive(index);
@@ -67,6 +74,10 @@ export const Projects = () => {
 
   return (
     <section className="m-section project-section" id="project-section">
+      <header className="gl-head">
+        <span className="m-eyebrow">Our work</span>
+        <h2>Project <em>gallery</em></h2>
+      </header>
       <div className="m-grid">
         {photos.slice(0, count).map((src, i) => (
           <button key={src} onClick={() => open(i)} aria-label={`View project photo ${i + 1}`}>
@@ -74,10 +85,17 @@ export const Projects = () => {
           </button>
         ))}
       </div>
-      {count < photos.length && (
-        <button className="m-more" onClick={() => setCount(count + 8)}>Show more photos</button>
-      )}
-      <dialog className="m-box" ref={box} onKeyDown={onKeyDown} onClick={(e) => e.target === box.current && box.current.close()}>
+      <div className="gl-actions">
+        {count < photos.length ? (
+          <>
+            <button type="button" onClick={() => setCount(count + 10)}>Show more</button>
+            <button type="button" onClick={() => setCount(photos.length)}>View all {photos.length} photos</button>
+          </>
+        ) : (
+          <button type="button" onClick={() => { setCount(10); document.getElementById('project-section').scrollIntoView(); }}>Show less</button>
+        )}
+      </div>
+      <dialog className="m-box" ref={box} onKeyDown={onKeyDown} onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={onTouchEnd} onClick={(e) => e.target === box.current && box.current.close()}>
         {active !== null && (
           <>
             <img src={photos[active]} alt={`Project ${active + 1}`} />

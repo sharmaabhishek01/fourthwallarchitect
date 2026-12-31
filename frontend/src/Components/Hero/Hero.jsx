@@ -1,6 +1,6 @@
 import React from 'react';
 import './Hero.css';
-import backgroundVideo from '../../assets/video2.mp4';
+import backgroundVideo from '../../assets/video3.mp4';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 
 const Hero = () => {

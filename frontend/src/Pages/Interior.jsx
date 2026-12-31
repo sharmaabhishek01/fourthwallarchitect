@@ -5,6 +5,7 @@ import img2 from '../assets/image-14.jpg';
 import img3 from '../assets/image-15.jpg';
 import { Footer } from '../Components/Closing';
 import './service.css';
+import { PageNav, MoreServices } from './ServiceParts';
 
 const images = [img1, img2, img3];
 const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%' };
@@ -36,6 +37,8 @@ const steps = [
 const Interior = () => {
   const [current, setCurrent] = useState(0);
 
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
   useEffect(() => {
     const interval = setInterval(() => setCurrent((prev) => (prev + 1) % images.length), 5000);
     return () => clearInterval(interval);
@@ -48,12 +51,13 @@ const Interior = () => {
           <img key={src} src={src} alt="" style={{ ...fill, objectFit: 'cover', opacity: i === current ? 1 : 0, transition: 'opacity 1s' }} />
         ))}
         <div>
-          <Link to="/">&larr; Back to Home</Link>
+          <Link to="/"><span aria-hidden="true">&larr;</span>Back to Home</Link>
           <h1>Interior Services</h1>
           <p>We design residential and commercial interiors, from layout planning to final décor, that blend comfort, function and style.</p>
         </div>
       </header>
 
+      <PageNav />
       <main className="svc-body">
         <h2>Why Choose Our Interior Services?</h2>
         <p>At Fourth Wall Architect, we believe that interiors are not just about walls and furniture—they are about creating meaningful spaces that enrich daily life. Whether it's a home, office, boutique, restaurant, or any commercial environment, our Interior Design Services are thoughtfully curated to reflect your personality, fulfill your needs, and enhance comfort and style.</p>
@@ -79,6 +83,7 @@ const Interior = () => {
         <p><a href="tel:+917549091730">Call us today for a free consultation: +91 75490 91730</a></p>
         <p>Serving Patna, Muzaffarpur and across Bihar.</p>
       </main>
+      <MoreServices />
       <Footer />
     </>
   );

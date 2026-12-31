@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import img1 from '../assets/teams-today.png';
-import img2 from '../assets/teams-today22.jpg';
-import img3 from '../assets/teams-today3.png';
 import './intro.css';
+
+// Free Unsplash photos (Ryunosuke Kikuno, Tolu Olubode, Danist Soh)
+const unsplash = (id) => `https://images.unsplash.com/photo-${id}?fm=jpg&q=75&w=1400&auto=format&fit=crop`;
 
 export const Intro = () => (
   <section className="m-intro">
@@ -24,7 +24,7 @@ export const Intro = () => (
   </section>
 );
 
-const photos = [img1, img2, img3];
+const photos = ['1601074231509-dce351c05199', '1508450859948-4e04fabaa4ea', '1429497419816-9ca5cfb4571a'].map(unsplash);
 
 export const TeamBanner = () => {
   const [current, setCurrent] = useState(0);
@@ -39,12 +39,16 @@ export const TeamBanner = () => {
       <div className="tb-text">
         <span>Our team</span>
         <h2>Built by <em>professionals</em></h2>
-        <strong>20+</strong>
         <p>We are a team of over 20 professionals specializing in architecture and structural design. Our expertise covers interior and exterior spaces, ensuring innovative and sustainable designs for our clients.</p>
+        <ul>
+          <li><b>20+</b>Professionals</li>
+          <li><b>3</b>Core services</li>
+          <li><b>Bihar</b>Where we work</li>
+        </ul>
         <a href="#contact">Work with us <span aria-hidden="true">→</span></a>
       </div>
       <div className="tb-media">
-        {photos.map((src, i) => <img key={src} src={src} alt="" className={i === current ? 'on' : ''} />)}
+        {photos.map((src, i) => <img key={src} src={src} alt="" loading="lazy" className={i === current ? 'on' : ''} />)}
       </div>
     </section>
   );

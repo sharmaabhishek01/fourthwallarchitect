@@ -47,3 +47,42 @@
 
 @media(max-width:860px){.m-services{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}.m-services a{height:380px}}
 @media(prefers-reduced-motion:reduce){.m-grid img{transition:none}}
+
+/* Gallery mosaic: every block of 10 photos fills four rows exactly */
+.gl-head{margin-bottom:36px;text-align:center}
+.m-section .gl-head h2{margin-top:8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(36px,5vw,60px);font-weight:600;line-height:1.1;color:#16181c}
+.gl-head h2 em{font-family:inherit;font-weight:500;color:#a67c12}
+.project-section .m-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,17vw,240px);grid-auto-flow:row dense;gap:14px}
+.project-section .m-grid button{aspect-ratio:auto;height:100%;border-radius:14px}
+.project-section .m-grid button:nth-child(10n+1){grid-column:span 2;grid-row:span 2}
+.project-section .m-grid button:nth-child(10n+7){grid-column:3/span 2;grid-row:span 2}
+.project-section .m-grid button::after{content:"View \2197";position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;background:linear-gradient(#16181c00 50%,#16181cbf);color:#fff;font-weight:600;opacity:0;transition:opacity .3s}
+.project-section .m-grid button:focus-visible::after{opacity:1}
+@media(hover:hover){.project-section .m-grid button:hover::after{opacity:1}}
+.gl-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
+.gl-actions button{padding:14px 30px;border:1px solid #16181c;border-radius:4px;background:none;color:#16181c;font-size:15px;font-weight:600;cursor:pointer}
+.gl-actions button:last-child{background:#16181c;color:#fff}
+@media(max-width:860px){
+.project-section .m-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(120px,30vw,220px);gap:8px}
+.project-section .m-grid button:nth-child(10n+1),.project-section .m-grid button:nth-child(10n+7){grid-column:span 2;grid-row:span 2}
+.project-section .m-grid button{border-radius:10px}
+}
+@media(max-width:420px){.gl-actions button{width:100%}}
+
+/* Services: one large feature card with two beside it */
+.m-serv .m-services{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:repeat(2,310px);gap:18px}
+.m-serv .m-services a{height:auto;border-radius:20px;background:#fff;isolation:isolate}
+.m-serv .m-services a:first-child{grid-row:1/span 2}
+.m-serv .m-services img{object-position:center top}
+.m-serv .m-services em{position:absolute;top:18px;left:18px;padding:5px 14px;border-radius:999px;background:#16181cb3;backdrop-filter:blur(8px);font-style:normal;font-size:12px;font-weight:600;letter-spacing:.12em;color:#fff}
+.m-serv .m-services span{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:16px;padding:90px 24px 22px;background:linear-gradient(#16181c00,#16181ce6 70%)}
+.m-serv .m-services b{grid-column:1;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(26px,2.6vw,36px);font-weight:600}
+.m-serv .m-services small{grid-column:1;margin:4px 0 0;font-size:14px}
+.m-serv .m-services i{grid-column:2;grid-row:1/span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:#16181c;font-size:22px;transition:background .25s,rotate .25s}
+.m-serv .m-services a:hover i,.m-serv .m-services a:focus-visible i{background:#daa520;rotate:45deg}
+@media(max-width:860px){
+.m-serv .m-services{grid-template-columns:minmax(0,1fr);grid-template-rows:none;max-width:560px;margin-inline:auto}
+.m-serv .m-services a,.m-serv .m-services a:first-child{grid-row:auto;height:360px}
+}
+@media(max-width:420px){.m-serv .m-services a,.m-serv .m-services a:first-child{height:320px}.m-serv .m-services span{padding:80px 16px 16px;column-gap:10px}.m-serv .m-services i{width:40px;height:40px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.m-serv .m-services i{transition:none}}

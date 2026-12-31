@@ -8,6 +8,24 @@
 .m-quotes figcaption{display:flex;align-items:center;gap:12px;font-weight:600;color:#12383a}
 .m-quotes img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center top}
 @media(max-width:900px){.m-quotes{grid-template-columns:minmax(0,560px);justify-content:center;gap:16px}.m-quotes figure{padding:22px}}
+/* Testimonials */
+.tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1140px;margin:0 auto;padding:72px 0}
+.tm header{grid-column:1/-1;margin-bottom:28px;text-align:center}
+.tm header span{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8a6a12}
+.tm h2{margin-top:8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(34px,5vw,58px);font-weight:600;line-height:1.1;color:#16181c}
+.tm h2 em{font-family:inherit;font-weight:500;color:#a67c12}
+.tm figure{position:relative;display:flex;flex-direction:column;padding:56px 32px 28px;border-radius:20px;background:#fff;color:#3c4047;box-shadow:0 18px 44px #16181c14;transition:translate .3s,background .3s,color .3s}
+.tm figure::before{content:"\201C";position:absolute;top:6px;left:28px;font-family:Georgia,serif;font-size:84px;line-height:1;color:#daa520}
+.tm blockquote{flex:1;margin-bottom:28px;line-height:1.8}
+.tm figcaption{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid #8884}
+.tm svg{flex:none;width:60px;height:60px;border-radius:50%;border:2px solid #daa520}
+.tm b{display:block;font-size:16px}
+.tm small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.tm figure:nth-of-type(2){background:#16181c;color:#e3e5e8}
+@media(hover:hover){.tm figure:hover{translate:0 -6px}}
+@media(max-width:900px){.tm{grid-template-columns:minmax(0,560px);justify-content:center;gap:18px;padding:44px 0}.tm header{margin-bottom:12px}.tm figure{padding:52px 22px 22px}}
+@media(prefers-reduced-motion:reduce){.tm figure{transition:none}}
+
 .m-footer{margin-inline:calc(50% - 50vw);background:#16181c;color:#c9ccd1;padding:64px 5% 24px;line-height:1.6;border-top:3px solid #daa520}
 .m-footer .cols{display:grid;grid-template-columns:1.4fr .8fr 1.2fr .8fr;align-items:start;gap:40px;max-width:1200px;margin:0 auto 40px}
 .m-footer .cols>*{min-width:0}
@@ -22,6 +40,15 @@
 .m-footer>small a{text-decoration:underline}
 @media(max-width:900px){.m-footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.m-footer{padding-bottom:96px}}
 @media(max-width:480px){.m-footer .cols{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.m-footer .brand{justify-content:center}.m-footer nav,.m-footer address{justify-items:center}}
+
+.m-footer .ft-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;max-width:1200px;margin:0 auto 48px;padding-bottom:40px;border-bottom:1px solid #ffffff24}
+.m-footer .ft-cta h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(30px,4.2vw,52px);font-weight:600;line-height:1.15;color:#fff}
+.m-footer .ft-cta h2 em{font-family:inherit;font-weight:500;color:#e6c65c}
+.m-footer .ft-cta a{padding:14px 28px;border-radius:4px;background:#daa520;color:#16181c;font-weight:600}
+.m-footer .cols h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#fff}
+.m-footer .cols h3::after{content:"";display:block;width:28px;height:2px;margin-top:6px;background:#daa520}
+.m-footer a:focus-visible{outline:2px solid #daa520;outline-offset:3px}
+@media(max-width:600px){.m-footer .ft-cta{margin-bottom:28px;padding-bottom:28px}.m-footer .ft-cta a{width:100%;text-align:center}}
 
 /* Phones: brand on top, two link columns, then contact */
 @media(max-width:600px){

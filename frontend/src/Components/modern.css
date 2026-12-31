@@ -6,7 +6,12 @@
 .m-word small{display:block;margin-top:2px;font-size:.68em;font-weight:400;letter-spacing:.46em;color:#e6c65c}
 @media(max-width:360px){.m-word{padding-left:8px;letter-spacing:.08em}.m-word small{letter-spacing:.3em}}
 .m-nav ul{display:flex;gap:8px;list-style:none}
-.m-nav ul a{display:block;cursor:pointer;padding:12px 14px}
+.m-nav ul a{position:relative;display:block;cursor:pointer;padding:12px 14px;transition:color .25s}
+.m-nav ul a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:#daa520;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.m-nav ul a:focus-visible::after{transform:scaleX(1)}
+@media(hover:hover){.m-nav ul a:hover{color:#e6c65c}.m-nav ul a:hover::after{transform:scaleX(1)}}
+@media(max-width:760px){.m-nav ul a::after{right:auto;width:32px;bottom:6px}.m-nav ul a:active{color:#e6c65c}.m-nav ul a:active::after{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.m-nav ul a,.m-nav ul a::after{transition:none}}
 .m-nav ul a:focus-visible{outline:2px solid #daa520}
 @media(max-width:760px){.m-mark{width:48px;height:48px}}
 .m-burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}

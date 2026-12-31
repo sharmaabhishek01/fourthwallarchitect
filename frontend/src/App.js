@@ -48,7 +48,7 @@ const AppContent = () => {
     <>
       {!hideNavbarRoutes.includes(location.pathname) && <Navbar />}
 
-      <Suspense fallback={<p style={{ padding: 40 }}>Loading…</p>}>
+      <Suspense fallback={<p role="status" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#16181c', color: '#e6c65c', fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 32 }}>Loading…</p>}>
       <Routes>
         <Route
           path="/"
