@@ -69,7 +69,6 @@ const AppContent = () => {
                 <Flipimage />
                 <Flipcont />
                 <JoinCommunity />
-                <Title subTitle="" title={<span style={{ color: '#2a6265' }}>GALLERY</span>} />
                 <Projects />
                 <header className="th-head">
                   <span>About</span>

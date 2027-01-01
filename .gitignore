@@ -1,5 +1,22 @@
-﻿*.zip
-*.env
-.env
+﻿# Python
+__pycache__/
+*.pyc
 myvenv/
+venv/
+.venv/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# React
 node_modules/
+build/
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+frontend/build-A.zip
