@@ -27,24 +27,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from contextlib import asynccontextmanager
-
 from app.api.router import api_router
 from app.config.settings import settings
-from app.ai.vectorstore import get_vectorstore
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    # Load the embedding model and ChromaDB at startup, not on the first question
-    get_vectorstore().similarity_search("warmup", k=1)
-    yield
 
 
 app = FastAPI(
     title="Fourthwallarchitect support",
-    version="1.0.0",
-    lifespan=lifespan
+    version="1.0.0"
 )
 
 
