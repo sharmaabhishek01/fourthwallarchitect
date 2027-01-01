@@ -113,6 +113,10 @@ from app.ai.retriver import get_retriever
 from app.ai.prompts import RAG_PROMPT
 from app.config.settings import settings
 
+import logging
+import time
+from functools import lru_cache
+
 from langchain_groq import ChatGroq
 from app.ai.intent import is_greeting
 from app.ai.memory import get_conversation, add_message
@@ -130,6 +134,11 @@ FALLBACK_MESSAGE = (
 RELEVANCE_THRESHOLD = 0.8
 
 
+logger = logging.getLogger("uvicorn.error")
+
+
+# Created once and reused, so each request does not open a new connection
+@lru_cache(maxsize=1)
 def get_llm():
 
     return ChatGroq(
@@ -186,7 +195,11 @@ async def generate_rag_response(
 
     retriever = get_retriever()
 
+    start = time.perf_counter()
+
     documents = await retriever.ainvoke(question)
+
+    logger.info("Retrieval took %.2fs", time.perf_counter() - start)
 
     if not documents:
 
@@ -259,7 +272,11 @@ async def generate_rag_response(
 
     llm = get_llm()
 
+    start = time.perf_counter()
+
     response = await llm.ainvoke(prompt)
+
+    logger.info("Groq took %.2fs", time.perf_counter() - start)
 
     answer = response.content
 

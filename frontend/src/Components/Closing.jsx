@@ -74,7 +74,7 @@ export const Testimonials = () => (
   </section>
 );
 
-const quickLinks = [['home-container', 'Home', 0], ['about', 'About us', -20], ['project-section', 'Gallery', -170], ['contact', 'Contact us', -80]];
+const quickLinks = [['home-container', 'Home', 0], ['about', 'About us', -20], ['project-section', 'Gallery', -100], ['contact', 'Contact us', -80]];
 const socials = [
   ['WhatsApp', faWhatsapp, 'https://wa.me/917549091730'],
   ['Instagram', faInstagram, 'https://www.instagram.com/fourth_wall_architect?igsh=MWk0bmd6OG82d3hjbw=='],

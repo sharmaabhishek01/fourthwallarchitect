@@ -6,7 +6,7 @@ body .title h2{font-size:clamp(24px,4vw,32px)}
 
 /* Where menu clicks stop: leaves room for the navbar and section heading */
 #about{scroll-margin-top:20px}
-#project-section{scroll-margin-top:160px}
+#project-section{scroll-margin-top:100px}
 #contact{scroll-margin-top:150px}
 
 body .m-nav a.m-brand{white-space:nowrap;min-width:0}
